@@ -199,7 +199,7 @@
 
 <footer>
   IDs, names and compatibility were compiled from community lists and personal notes, not from the game files.
-  Entries marked <span class="badge warn">unverified</span> are best guesses. Update 2.0 added four free weapons: ARev, GP3A, Fora-230 and SIC. Search “2.0” to list them.
+  Entries marked <span class="badge warn">unverified</span> are best guesses. Update 2.0 added four free weapons: ARev, GP3A, Fora-230 and SIC (the SIC’s item ID is not known yet). Search “2.0” to list the others.
 </footer>
 
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -258,7 +258,6 @@ const WEAPON_GROUPS = [
     ['GunMark_SP',     'Mark I EMR',  '308'],
     ['GunM701_SP',     'M701 Super',  '308'],
     ['GunGP3A_DMR',    'GP3A',        '308', { sub: 'G3-style DMR', v2: true }],
-    ['GunFallschirmjager_DMR', 'SIC (Self-Loading Infantry Carbine)', '762x54', { sub: 'Called “SKP” in trailers',v2: true, unverified: 'ID' }],
     ['GunSVDM_SP',     'SVDM-2',      '762x54'],
     ['GunSVU_SP',      'SVU-MK S-3',  '762x54'],
   ]],
@@ -321,6 +320,7 @@ const UNIQUES = [
   ['Gun_Texas_SG',         'Texan',       null, '12', 'Shotgun'],
   ['Gun_Sledgehammer_SG',  'Sledgehammer',null, '12', 'Shotgun'],
   ['Gun_Rail_SG',          'Reyka',       null, '12', 'Shotgun'],
+  ['GunFallschirmjager_DMR','Luftgarde', 'GunGP3A_DMR', null, 'DMR', { sub: 'Shortened GP3A · Cost of Hope, hidden room in the Iron Forest' }],
   ['Gun_Cavalier_SR',      'Cavalier',    'GunM701_SP', null, 'Sniper'],
   ['Gun_Partner_SR',       'Partner',     'GunMark_SP', null, 'Sniper'],
   ['GunSVU_Sniper_Duga_SP','SVU-MK S-3 (Duga)', 'GunSVU_SP', null, 'Sniper'],
@@ -335,11 +335,11 @@ const UNIQUES = [
 // [id, name, kind, fits[], extra]
 const ATTACHMENTS = [
   // Sights & scopes
-  ['EN_ColimScope_1', 'Collimator Sight',        'sight', ['GunM10_HG','GunAPB_HG','GunBucket_PP','GunRam2_SG']],
-  ['RU_ColimScope_1', 'Open Collimator Sight',   'sight', ['GunAKU_PP','GunZubr_PP','GunGrim_ST','GunDnipro_ST','GunPKP_MG','GunD12_SG']],
-  ['EN_GoloScope_1',  'Holographic Sight',       'sight', ['GunViper_PP','GunIntegral_PP','GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST','GunDnipro_ST','GunM860_SG','GunSPSA_SG','GunRam2_SG']],
-  ['EN_X2Scope_1',    'RNBW 2x Scope',           'sight', ['GunRhino_HG','GunIntegral_PP','GunFora_ST','GunKharod_ST','GunMark_SP']],
-  ['RU_X2Scope_1',    'PAO 2x Scope',            'sight', ['GunZubr_PP','GunLavina_ST','GunDnipro_ST','GunD12_SG']],
+  ['EN_ColimScope_1', 'Collimator Sight',        'sight', ['GunM10_HG','GunAPB_HG','GunBucket_PP','GunRam2_SG','GunFora230_PP','GunGP3A_DMR']],
+  ['RU_ColimScope_1', 'Open Collimator Sight',   'sight', ['GunAKU_PP','GunZubr_PP','GunGrim_ST','GunDnipro_ST','GunPKP_MG','GunD12_SG','GunFora230_PP']],
+  ['EN_GoloScope_1',  'Holographic Sight',       'sight', ['GunViper_PP','GunIntegral_PP','GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST','GunDnipro_ST','GunM860_SG','GunSPSA_SG','GunRam2_SG','GunGP3A_DMR']],
+  ['EN_X2Scope_1',    'RNBW 2x Scope',           'sight', ['GunRhino_HG','GunIntegral_PP','GunFora_ST','GunKharod_ST','GunMark_SP','GunGP3A_DMR']],
+  ['RU_X2Scope_1',    'PAO 2x Scope',            'sight', ['GunZubr_PP','GunLavina_ST','GunDnipro_ST','GunD12_SG','GunFora230_PP']],
   ['EN_X3Scope_1',    'SUSAT 3x Scope',          'sight', ['GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST','GunArev_ST','GunMark_SP','GunGP3A_DMR','Gun_Decider_AR']],
   ['EN_X4Scope_1',    'ACOG 4x Scope',           'sight', ['GunM16_ST','GunG37_ST','GunFora_ST','GunGrim_ST','GunKharod_ST','GunDnipro_ST','GunM860_SG','GunMark_SP']],
   ['RU_X4Scope_1',    'PSO 4x Scope',            'sight', ['GunAK74_ST','GunGvintar_ST','GunLavina_ST','GunSVU_SP']],
