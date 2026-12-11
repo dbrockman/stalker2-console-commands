@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.T.A.L.K.E.R. 2 — Console Commands & Item IDs</title>
+<style>
+  :root {
+    --bg: #14150f;
+    --panel: #1c1d16;
+    --panel-2: #24261d;
+    --line: #34362a;
+    --text: #e4e1d3;
+    --muted: #9a9783;
+    --accent: #e3a33b;
+    --accent-ink: #1a1408;
+    --good: #8fb56a;
+    --warn: #d9784a;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 7.5rem; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  code, .mono { font-family: var(--mono); }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: 1200px; margin: 0 auto; padding: .75rem 1rem .5rem;
+    display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center;
+  }
+  h1 { font-size: 1.05rem; margin: 0; letter-spacing: .04em; text-transform: uppercase; }
+  h1 span { color: var(--accent); }
+  .search { flex: 1 1 260px; display: flex; }
+  .search input {
+    width: 100%; padding: .5rem .75rem; font: inherit;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .search input:focus, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  label.cond { color: var(--muted); font-size: .85rem; display: flex; gap: .4rem; align-items: center; }
+  select, input[type=number], input[type=text] {
+    background: var(--panel); color: var(--text); font: inherit;
+    border: 1px solid var(--line); border-radius: var(--radius); padding: .3rem .45rem;
+  }
+  nav {
+    max-width: 1200px; margin: 0 auto; padding: 0 1rem .5rem;
+    display: flex; flex-wrap: wrap; gap: .35rem;
+  }
+  nav a {
+    flex: none; text-decoration: none; color: var(--muted);
+    font-size: .82rem; padding: .2rem .6rem; border: 1px solid var(--line); border-radius: 99px;
+  }
+  nav a:hover { color: var(--text); border-color: var(--muted); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 1rem 1rem 4rem; }
+  .intro { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+  .intro code { color: var(--text); }
+
+  section { margin-top: 2rem; }
+  section > h2 {
+    font-size: .95rem; text-transform: uppercase; letter-spacing: .08em;
+    margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: baseline; gap: .5rem;
+  }
+  section > h2 small { color: var(--muted); font-weight: normal; text-transform: none; letter-spacing: 0; }
+  .group { margin: 1rem 0 0; }
+  .group > h3 {
+    font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+    margin: 0 0 .35rem;
+  }
+  .group > .users { font-size: .8rem; color: var(--muted); margin: -.2rem 0 .4rem; }
+  .list { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+
+  .row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem;
+    padding: .45rem .6rem; border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: 0; }
+  .row:hover { background: var(--panel-2); }
+  .row .name { flex: 1 1 14rem; min-width: 0; }
+  .row .name .sub { color: var(--muted); font-size: .8rem; }
+  .row .id {
+    font-family: var(--mono); font-size: .8rem; color: var(--good);
+    background: none; border: 0; padding: .1rem .25rem; cursor: copy; border-radius: 4px;
+  }
+  .row .id:hover { background: var(--bg); }
+  .badges { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .badge {
+    font-size: .72rem; padding: .05rem .45rem; border-radius: 99px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .badge.cal { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .acts { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-left: auto; }
+
+  button { font: inherit; cursor: pointer; }
+  .btn, .chip {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    border-radius: var(--radius); padding: .25rem .6rem; font-size: .82rem; white-space: nowrap;
+  }
+  .btn:hover, .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.1); color: var(--accent-ink); }
+  .chip { font-family: var(--mono); padding: .2rem .45rem; }
+  .linkchip {
+    font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line); background: none; color: var(--text);
+  }
+  .linkchip:hover { border-color: var(--accent); color: var(--accent); }
+  .custom { display: inline-flex; gap: .2rem; }
+  .custom input { width: 5.2rem; padding: .2rem .35rem; font-size: .82rem; }
+  .star {
+    background: none; border: 0; color: var(--line); font-size: 1rem; padding: 0 .1rem; line-height: 1;
+  }
+  .star:hover { color: var(--muted); }
+  .star.on { color: var(--accent); }
+  .empty { color: var(--muted); font-size: .9rem; padding: .75rem; }
+  .noresults { color: var(--muted); text-align: center; padding: 3rem 0; display: none; }
+
+  .cmd-row .args { display: inline-flex; gap: .25rem; align-items: center; color: var(--muted); font-size: .8rem; }
+  .cmd-row .args input[type=number] { width: 4.2rem; }
+  .cmd-row .args input[type=text] { width: 7rem; }
+  .cmd-text { font-family: var(--mono); font-size: .8rem; color: var(--good); }
+
+  dialog {
+    width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
+    padding: 0; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg); color: var(--text);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .6); }
+  .dlg-head {
+    position: sticky; top: 0; z-index: 1; background: var(--panel);
+    padding: .9rem 1rem; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center;
+  }
+  .dlg-head h2 { margin: 0; font-size: 1.15rem; flex: 1 1 auto; }
+  .dlg-body { padding: .25rem 1rem 1.25rem; }
+  .note {
+    font-size: .85rem; color: var(--muted); border-left: 3px solid var(--accent);
+    padding: .35rem .6rem; margin: .9rem 0 0; background: var(--panel);
+  }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 1rem);
+    background: var(--accent); color: var(--accent-ink); font-weight: 600;
+    padding: .5rem .9rem; border-radius: var(--radius); font-size: .85rem;
+    max-width: calc(100vw - 2rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 100;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast code { font-weight: normal; }
+
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 1rem 3rem; color: var(--muted); font-size: .8rem; }
+
+  @media (max-width: 640px) {
+    .acts { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1><span>S.T.A.L.K.E.R. 2</span> console</h1>
+    <div class="search"><input id="q" type="search" placeholder="Search by name or ID…  (press / to focus)" autocomplete="off"></div>
+    <label class="cond">Spawn condition
+      <select id="cond">
+        <option value="1">100% (1)</option>
+        <option value="0.9">90% (0.9)</option>
+        <option value="0.75">75% (0.75)</option>
+        <option value="0.5">50% (0.5)</option>
+      </select>
+    </label>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <p class="intro">
+    Requires the <strong>UETools</strong> developer-console mod. Open the console with <code>~</code> and paste.
+    Items spawn with <code>XCreateItemInInventoryByID &lt;ID&gt; 0 &lt;count&gt; &lt;condition&gt;</code>.
+    Click a button to copy the full command, or click an ID to copy just the ID. ★ pins an item to the Starred list (saved in this browser).
+  </p>
+  <div id="content"></div>
+  <p class="noresults" id="noresults">Nothing matches that search.</p>
+</main>
+
+<footer>
+  IDs, names and compatibility were compiled from community lists and personal notes, not from the game files.
+  Entries marked <span class="badge warn">unverified</span> are best guesses. Update 2.0 added four free weapons: ARev, GP3A, Fora-230 and SIC. Search “2.0” to list them.
+</footer>
+
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const CALIBERS = {
+  '918':    { name: '9x18mm',        ammo: [['A918D','9x18mm PST','Regular'],['A918A','9x18mm RG028','Armor-piercing']] },
+  '919':    { name: '9x19mm',        ammo: [['A919D','9x19mm FMJ','Regular'],['A919A','9x19mm +P','Armor-piercing']] },
+  '45':     { name: '.45 ACP',       ammo: [['A045D','.45 ACP FMJ','Regular'],['A045A','.45 ACP AP','Armor-piercing'],['A045E','.45 ACP HP','Expansive']] },
+  '545':    { name: '5.45x39mm',     ammo: [['A545D','5.45x39mm PS','Regular'],['A545A','5.45x39mm PP','Armor-piercing'],['A545E','5.45x39mm MZhV-13','Expansive']] },
+  '556':    { name: '5.56x45mm',     ammo: [['A556D','5.56x45mm M885','Regular'],['A556A','5.56x45mm M995','Armor-piercing'],['A556E','5.56x45mm HP','Expansive'],['A556S','5.56x45mm Mk 262','Match / flat']] },
+  '762x39': { name: '7.62x39mm',     ammo: [['A762D','7.62x39mm PS','Regular'],['A762A','7.62x39mm BZ','Armor-piercing'],['A762E','7.62x39mm LAN','Expansive']] },
+  '939':    { name: '9x39mm',        ammo: [['A939D','9x39mm PA','Regular'],['A939A','9x39mm SP-6','Armor-piercing'],['A939E','9x39mm PPE','Expansive'],['A939S','9x39mm SP-5','Match / flat']] },
+  '308':    { name: '.308 (7.62x51)',ammo: [['A762NATOD','.308 W','Regular'],['A762NATOA','.308 AP','Armor-piercing'],['A762NATOS','.308 Match','Match / flat']] },
+  '762x54': { name: '7.62x54mm',     ammo: [['A762SniperD','7.62x54mm LPS','Regular'],['A762SniperA','7.62x54mm B-32','Armor-piercing'],['A762SniperS','7.62x54mm 7N1','Match / flat']] },
+  '12':     { name: '12 gauge',      ammo: [['A012D','12x70mm Buckshot','Buckshot'],['A012A','12x76mm Slug','Slug (AP)'],['A012E','12x76mm Expanding Dart','Expansive']] },
+  'vog':    { name: 'VOG-25 grenade',ammo: [['AVOG','VOG-25','For GP-25 / Grom S-14 launcher']] },
+  'pg7':    { name: 'PG-7V rocket',  ammo: [['APG7V','PG-7V rocket','For RPG-7U']] },
+};
+
+// [id, name, caliber, extra]
+const WEAPON_GROUPS = [
+  ['pistol', 'Pistols & revolvers', [
+    ['GunPM_HG',     'PTM',          '918'],
+    ['GunAPB_HG',    'APSB',         '918', { sub: 'Integrally silenced' }],
+    ['GunUDP_HG',    'UDP Compact',  '45'],
+    ['GunM10_HG',    'M10 Gordon',   '45',  { sub: 'Fully automatic' }],
+    ['GunRhino_HG',  'Rhino',        '939', { sub: 'Revolver', alt: '12', altNote: 'Buckshot Conversion upgrade lets it fire 12-gauge.' }],
+  ]],
+  ['smg', 'Submachine guns', [
+    ['GunAKU_PP',      'AKM-74U',     '545'],
+    ['GunBucket_PP',   'Buket S-2',   '918'],
+    ['GunIntegral_PP', 'Integral-A',  '919'],
+    ['GunZubr_PP',     'Zubr-19',     '919'],
+    ['GunViper_PP',    'Viper-5',     '919'],
+    ['GunFora230_PP',  'Fora-230',    '919', { sub: 'MP7-style', v2: true }],
+  ]],
+  ['ar', 'Assault rifles', [
+    ['GunAK74_ST',    'AKM-74S',    '545'],
+    ['GunG37_ST',     'GP37',       '556'],
+    ['GunM16_ST',     'AR416',      '556'],
+    ['GunKharod_ST',  'Kharod',     '556'],
+    ['GunFora_ST',    'Fora-221',   '545'],
+    ['GunDnipro_ST',  'Dnipro',     '545'],
+    ['GunGrim_ST',    'Grom S-14',  '939', { sub: 'Integrated VOG-25 grenade launcher', alt: 'vog' }],
+    ['GunLavina_ST',  'AS Lavina',  '939'],
+    ['GunGvintar_ST', 'VS Vintar',  '939', { sub: 'Some lists give the ID as GunVintar_ST' }],
+    ['GunArev_ST',    'ARev (ARV-7)', '556', { v2: true, unverified: 'caliber' }],
+  ]],
+  ['sniper', 'Sniper & marksman rifles', [
+    ['GunMark_SP',     'Mark I EMR',  '308'],
+    ['GunM701_SP',     'M701 Super',  '308'],
+    ['GunGP3A_DMR',    'GP3A',        '308', { sub: 'G3-style DMR', v2: true }],
+    ['GunFallschirmjager_DMR', 'SIC (Self-Loading Infantry Carbine)', '762x54', { sub: 'Called “SKP” in trailers',v2: true, unverified: 'ID' }],
+    ['GunSVDM_SP',     'SVDM-2',      '762x54'],
+    ['GunSVU_SP',      'SVU-MK S-3',  '762x54'],
+  ]],
+  ['shotgun', 'Shotguns', [
+    ['GunObrez_SG',  'Boomstick',     '12', { sub: 'Sawed-off double barrel' }],
+    ['GunTOZ_SG',    'TOZ-34',        '12'],
+    ['GunM860_SG',   'M860 Cracker',  '12'],
+    ['GunSPSA_SG',   'SPSA-14',       '12'],
+    ['GunRam2_SG',   'RAM-2',         '12'],
+    ['GunD12_SG',    'Saiga D-12',    '12'],
+    ['GunClapper_SG','Clapper',       '12'],
+  ]],
+  ['mg', 'Machine guns', [
+    ['GunPKP_MG', 'RPM-74', '762x39'],
+  ]],
+  ['special', 'Special', [
+    ['GunGauss_SP', 'Gauss Gun', null, { sub: 'Uses Gauss cartridges (ID not known)' }],
+    ['GunRpg7_GL',  'RPG-7U',    'pg7'],
+  ]],
+];
+
+// [id, name, base weapon id | null, caliber override, type, extra]
+const UNIQUES = [
+  ['GunAK74_Korshunov_ST', "AKM-74S (Korshunov)", 'GunAK74_ST', null, 'AR'],
+  ['GunAK74_Strelok_ST',   "AKM-74S (Strelok)",   'GunAK74_ST', null, 'AR'],
+  ['Gun_Lummox_AR',        "Valik Lummox's AKM-74S", 'GunAK74_ST', null, 'AR'],
+  ['Gun_Unknown_AR',       "Unknown Stalker's AR416", 'GunM16_ST', null, 'AR'],
+  ['Gun_SOFMOD_AR',        'SOFMOD',      'GunM16_ST', null, 'AR'],
+  ['Gun_Sharpshooter_AR',  'Clusterfuck', 'GunM16_ST', null, 'AR'],
+  ['Gun_RifleMonolith_AR', 'AR416 Monolith', 'GunM16_ST', null, 'AR', { ed: 'Deluxe' }],
+  ['Gun_Decider_AR',       'Decider',     'GunFora_ST', null, 'AR'],
+  ['Gun_Merc_AR',          'Merc',        'GunGvintar_ST', null, 'AR'],
+  ['Gun_S15_AR',           'Grom S-15',   null, '545', 'AR'],
+  ['Gun_Combatant_AR',     'Combatant',   null, null, 'AR'],
+  ['Gun_Drowned_AR',       'Drowned',     null, null, 'AR'],
+  ['Gun_Sotnyk_AR',        'Sotnyk',      null, null, 'AR'],
+  ['Gun_Trophy_AR',        'Trophy',      null, null, 'AR'],
+  ['Gun_Veteran_AR',       'Veteran',     null, null, 'AR'],
+  ['Gun_Novator_AR',       'Lullaby',     null, null, 'AR', { ed: 'Ultimate' }],
+  ['Gun_Gabion_AR',        'SA-U "Gabion"', null, null, 'AR', { ed: 'Deluxe' }],
+  ['Gun_Silence_SMG',      'Special',     null, null, 'SMG'],
+  ['Gun_Spitfire_SMG',     'Spitfire',    null, null, 'SMG'],
+  ['Gun_Spitter_SMG',      'Spitter',     'GunBucket_PP', null, 'SMG'],
+  ['Gun_SMGMonolith_SMG',  'Viper "Monolith"', 'GunViper_PP', null, 'SMG', { ed: 'Ultimate' }],
+  ['Gun_RatKiller_SMG',    'Rat Killer',  null, null, 'SMG', { sub: 'Zubr-19 variant in a different caliber' }],
+  ['Gun_Shakh_SMG',        "Shah's Mate", null, null, 'SMG'],
+  ['Gun_Logarithm_SMG',    'Riemann',     null, null, 'SMG', { ed: 'Deluxe' }],
+  ['Gun_GStreet_HG',       'Gangster',    'GunM10_HG', null, 'Pistol'],
+  ['Gun_Star_HG',          'PTM (Silenced)', 'GunPM_HG', null, 'Pistol'],
+  ['Gun_PistolMonolith_HG','PTM Monolith','GunPM_HG', null, 'Pistol', { ed: 'Deluxe' }],
+  ['Gun_Krivenko_HG',      'Gambit',      null, '919', 'Pistol'],
+  ['Gun_Deadeye_HG',       'Deadeye',     null, null, 'Pistol'],
+  ['Gun_Encourage_HG',     'Encourage',   null, null, 'Pistol'],
+  ['Gun_ProjectY_HG',      'Labyrinth IV',null, null, 'Pistol'],
+  ['Gun_ModelSpecial_HG',  'Model Competitor', null, null, 'Pistol', { ed: 'Ultimate' }],
+  ['Gun_SkifGun_HG',       "Skif's Gun",  null, null, 'Pistol'],
+  ['Gun_Margach_SG',       'Margach D-12MT', 'GunD12_SG', null, 'Shotgun', { ed: 'Ultimate' }],
+  ['Gun_ShotgunMonolith_SG','M860 Monolith', 'GunM860_SG', null, 'Shotgun', { ed: 'Deluxe' }],
+  ['Gun_Predator_SG',      'Predator',    null, '12', 'Shotgun'],
+  ['Gun_Texas_SG',         'Texan',       null, '12', 'Shotgun'],
+  ['Gun_Sledgehammer_SG',  'Sledgehammer',null, '12', 'Shotgun'],
+  ['Gun_Rail_SG',          'Reyka',       null, '12', 'Shotgun'],
+  ['Gun_Cavalier_SR',      'Cavalier',    'GunM701_SP', null, 'Sniper'],
+  ['Gun_Partner_SR',       'Partner',     'GunMark_SP', null, 'Sniper'],
+  ['GunSVU_Sniper_Duga_SP','SVU-MK S-3 (Duga)', 'GunSVU_SP', null, 'Sniper'],
+  ['Gun_Lynx_SR',          'Lynx',        null, null, 'Sniper'],
+  ['Gun_Whip_SR',          'Whip',        null, null, 'Sniper'],
+  ['Gun_Zvirolov_SR',      '"Hunter"',    null, null, 'Sniper', { ed: 'Deluxe' }],
+  ['GunPKP_Korshunov_MG',  'Beast',       'GunPKP_MG', null, 'MG'],
+  ['Gun_Tank_MG',          'Glutton',     null, null, 'MG'],
+  ['GunGauss_Scar_SP',     'EM-1',        'GunGauss_SP', null, 'Special'],
+];
+
+// [id, name, kind, fits[], extra]
+const ATTACHMENTS = [
+  // Sights & scopes
+  ['EN_ColimScope_1', 'Collimator Sight',        'sight', ['GunM10_HG','GunAPB_HG','GunBucket_PP','GunRam2_SG']],
+  ['RU_ColimScope_1', 'Open Collimator Sight',   'sight', ['GunAKU_PP','GunZubr_PP','GunGrim_ST','GunDnipro_ST','GunPKP_MG','GunD12_SG']],
+  ['EN_GoloScope_1',  'Holographic Sight',       'sight', ['GunViper_PP','GunIntegral_PP','GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST','GunDnipro_ST','GunM860_SG','GunSPSA_SG','GunRam2_SG']],
+  ['EN_X2Scope_1',    'RNBW 2x Scope',           'sight', ['GunRhino_HG','GunIntegral_PP','GunFora_ST','GunKharod_ST','GunMark_SP']],
+  ['RU_X2Scope_1',    'PAO 2x Scope',            'sight', ['GunZubr_PP','GunLavina_ST','GunDnipro_ST','GunD12_SG']],
+  ['EN_X3Scope_1',    'SUSAT 3x Scope',          'sight', ['GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST','GunArev_ST','GunMark_SP','GunGP3A_DMR','Gun_Decider_AR']],
+  ['EN_X4Scope_1',    'ACOG 4x Scope',           'sight', ['GunM16_ST','GunG37_ST','GunFora_ST','GunGrim_ST','GunKharod_ST','GunDnipro_ST','GunM860_SG','GunMark_SP']],
+  ['RU_X4Scope_1',    'PSO 4x Scope',            'sight', ['GunAK74_ST','GunGvintar_ST','GunLavina_ST','GunSVU_SP']],
+  ['EN_X8Scope_1',    'Storm Falcon 8x Scope',   'sight', ['GunMark_SP']],
+  ['RU_X8Scope_1',    'POS 8x Scope',            'sight', ['GunGvintar_ST']],
+  // Suppressors
+  ['RU_Silen_1',      'Pistol Suppressor',       'muzzle', ['GunPM_HG','GunAPB_HG','GunBucket_PP','GunZubr_PP']],
+  ['EN_Silencer_1',   'Tactical Pistol Silencer','muzzle', ['GunUDP_HG','GunM10_HG']],
+  ['EN_Silen_2',      'Pistol Silencer',         'muzzle', ['GunViper_PP','GunIntegral_PP']],
+  ['RU_Silen_2',      'Assault Rifle Suppressor','muzzle', ['GunAKU_PP','GunAK74_ST','GunGrim_ST','GunDnipro_ST']],
+  ['EN_Silen_3',      'Assault Rifle Silencer',  'muzzle', ['GunM16_ST','GunG37_ST','GunFora_ST','GunKharod_ST']],
+  ['RU_Silen_3',      'Sniper Rifle Suppressor', 'muzzle', ['GunSVDM_SP','GunSVU_SP']],
+  ['EN_Silen_4',      'Sniper Rifle Silencer',   'muzzle', ['GunMark_SP','GunM701_SP']],
+  // Underbarrel
+  ['RU_GLaunch_1',    'GP-25 Grenade Launcher',  'under', ['GunAK74_ST'], { ammo: 'vog' }],
+  ['EN_GLaunch_1',    'Two-O-Three Grenade Launcher', 'under', ['GunM16_ST','GunG37_ST','GunKharod_ST'], { sub: 'Grenade ID not known' }],
+  ['EN_BuckLaunch_1', 'Holemaker-L',             'under', ['GunG37_ST','GunKharod_ST','GunM701_SP'], { sub: 'Underbarrel shotgun', ammo: '12' }],
+  // Magazines
+  ['GunAK_MagPaired',          'Coupled AKM-74 Magazines',          'mag', ['GunAKU_PP','GunAK74_ST']],
+  ['GunAK74_MagIncreased',     'High-Capacity AKM-74 Magazine',     'mag', ['GunAK74_ST','GunDnipro_ST']],
+  ['GunDnipro_MagPaired',      'Coupled Dnipro Magazines',          'mag', ['GunDnipro_ST']],
+  ['GunFora_MagIncreased',     'High-Capacity Fora-221 and Kharod Magazine', 'mag', ['GunFora_ST','GunKharod_ST']],
+  ['GunKharod_MagPaired',      'Paired Kharod Magazine',            'mag', ['GunKharod_ST']],
+  ['GunM16_MagIncreased',      'High-Capacity AR416 System Magazine','mag', ['GunM16_ST']],
+  ['GunGP37_MagPaired',        'High-Capacity GP37 Magazine',       'mag', ['GunG37_ST']],
+  ['GunGP37_MagLarge',         'GP37 Drum Magazine',                'mag', ['GunG37_ST']],
+  ['GunGrim_MagIncreased',     'High-Capacity Grom S-14 Magazine',  'mag', ['GunGrim_ST']],
+  ['GunGrim_MagLarge',         'Grom S-14 Drum Magazine',           'mag', ['GunGrim_ST']],
+  ['GunLavina_MagIncreased',   'High-Capacity AS Lavina Magazine',  'mag', ['GunLavina_ST']],
+  ['GunGvintar_MagIncreased',  'High-Capacity VS Vintar Magazine',  'mag', ['GunGvintar_ST']],
+  ['GunGP3A_MagLarge',         'GP3A Drum Magazine',                'mag', ['GunGP3A_DMR']],
+  ['GunMark_MagIncreased',     'High-Capacity Mark I Magazine',     'mag', ['GunMark_SP']],
+  ['GunSVU_MagIncreased',      'High-Capacity SVU-MK S-3 Magazine', 'mag', ['GunSVU_SP']],
+  ['GunPKP_MagIncreased',      'Large RPM-74 Ammo Box',             'mag', ['GunPKP_MG']],
+  ['GunPKP_MagLarge',          'Tank-Mounted RPM-74 Ammo Box',      'mag', ['GunPKP_MG']],
+  ['GunD12_MagIncreased',      'High-Capacity Saiga D-12 Magazine', 'mag', ['GunD12_SG']],
+  ['GunD12_MagPaired',         'Paired Saiga D-12 Magazine',        'mag', ['GunD12_SG']],
+  ['GunD12_MagLarge',          'Saiga D-12 Drum Magazine',          'mag', ['GunD12_SG']],
+  ['GunAPB_MagIncreased',      'High-Capacity APSB Magazine',       'mag', ['GunAPB_HG']],
+  ['GunPM_MagIncreased',       'High-Capacity PTM Magazine',        'mag', ['GunPM_HG']],
+  ['GunUDP_MagIncreased',      'High-Capacity UDP Magazine',        'mag', ['GunUDP_HG']],
+  ['GunM10_MagIncreased',      'High-Capacity M10 Magazine',        'mag', ['GunM10_HG']],
+  ['GunBucket_MagIncreased',   'High-Capacity Buket S-2 Magazine',  'mag', ['GunBucket_PP']],
+  ['GunIntegral_MagIncreased', 'High-Capacity Built-In Magazine',   'mag', ['GunIntegral_PP']],
+  ['GunZubr_MagIncreased',     'High-Capacity Zubr-19 Magazine',    'mag', ['GunZubr_PP']],
+  ['GunViper_MagIncreased',    'High-Capacity Viper-5 Magazine',    'mag', ['GunViper_PP']],
+  ['GunFora230_MagIncreased',  'High-Capacity Fora-230 Magazine',   'mag', ['GunFora230_PP']],
+  ['GunGauss_MagIncreased',    'High-Capacity Gauss Magazine',      'mag', ['GunGauss_SP']],
+];
+const ATTACH_KINDS = { sight: 'Sights & scopes', muzzle: 'Suppressors', under: 'Underbarrel', mag: 'Magazines' };
+
+// [weapon id, blueprint prefix, upgrade names]
+const WEAPON_BLUEPRINTS = [
+  ['GunAPB_HG',     'APB',      ['Counterweight', 'Individual Adjustment']],
+  ['GunLavina_ST',  'Lavina',   ['Adjusted Bolt Locking', 'Rubber Layer']],
+  ['GunDnipro_ST',  'Dnipro',   ['Extra Barrel Rifling', 'Caliber Conversion']],
+  ['GunGrim_ST',    'Grim',     ['Rubber Stock Rear']],
+  ['GunIntegral_PP','Integral', ['Return Mechanism Sleeve']],
+  ['GunKharod_ST',  'Kharod',   ['Counterweight', 'Rubber Coating']],
+  ['GunM10_HG',     'M10',      ['Rubber Layer']],
+  ['GunM701_SP',    'M701',     ['Return Mechanism Sleeve', 'Polymer Handle']],
+  ['GunM860_SG',    'M860',     ['Magazine Feed']],
+  ['GunRam2_SG',    'Ram2',     ['Return Mechanism Sleeve', 'Automatic Two-Stage Gas']],
+  ['GunRhino_HG',   'Rhino',    ['Buckshot Conversion']],
+  ['GunPKP_MG',     'MG',       ['Rubber Coating', 'Rubber Stock Rear']],
+  ['GunD12_SG',     'D12',      ['Choke', 'Rebalanced Stock']],
+  ['GunSVU_SP',     'SVU',      ['Individual Adjustment', 'Rubber Layer']],
+  ['GunGvintar_ST', 'Gvintar',  ['Return Mechanism Sleeve', 'Adjusted Bolt Locking']],
+  ['GunZubr_PP',    'Zubr',     ['Extra Barrel Rifling', 'Anatomical Adjustment']],
+];
+
+const ARMOR = [
+  ['Loners (neutral)', [
+    ['Jemmy_Neutral_Armor', 'Leather Jacket'],
+    ['Newbee_Neutral_Armor', 'Debut Suit'],
+    ['Zorya_Neutral_Armor', 'Sunrise Suit'],
+    ['Zorya_Tourist_Armor', 'Tourist Suit'],
+    ['Nasos_Neutral_Armor', "OZK Explorer's Suit"],
+    ['SEVA_Neutral_Armor', 'SEVA Suit'],
+    ['Exoskeleton_Neutral_Armor', 'Exoskeleton'],
+    ['Battle_Dolg_End_Armor', 'X7 Suit'],
+  ]],
+  ['Duty', [
+    ['Rook_Dolg_Armor', 'Recruit Suit'],
+    ['SEVA_Dolg_Armor', 'SEVA-D Suit'],
+    ['Battle_Dolg_Armor', 'PSZ-5D Universal Protection'],
+    ['Heavy_Dolg_Armor', 'PSZ-9D Duty Armor'],
+    ['Exoskeleton_Dolg_Armor', 'Cuirass Exoskeleton'],
+    ['HeavyExoskeleton_Dolg_Armor', 'Shield of Duty Exosuit'],
+  ]],
+  ['Freedom', [
+    ['Rook_Svoboda_Armor', 'Wind of Freedom Suit'],
+    ['Battle_Svoboda_Armor', 'PSZ-5V Guardian of Freedom'],
+    ['SEVA_Svoboda_Armor', 'SEVA-V Suit'],
+    ['Heavy_Svoboda_Armor', 'PSZ-12V Bulat'],
+    ['Exoskeleton_Svoboda_Armor', 'Liberty Exoskeleton'],
+    ['HeavyExoskeleton_Svoboda_Armor', 'Bulwark Exosuit'],
+  ]],
+  ['Mercenaries', [
+    ['Light_Mercenaries_Armor', 'Mercenary Suit'],
+    ['UltraLight_Mercenaries_Armor', "Mercenary's Light Suit", 'Deluxe'],
+    ['Heavy_Mercenaries_Armor', 'PSZ-9N WolfHound'],
+    ['Exoskeleton_Mercenaries_Armor', 'Brummbar Exoskeleton'],
+  ]],
+  ['Bandits', [
+    ['SkinJacket_Bandit_Armor', 'Bandit Jacket'],
+    ['Jacket_Bandit_Armor', 'Armored Bandit Jacket'],
+    ['Middle_Bandit_Armor', 'Marauder Suit'],
+  ]],
+  ['Military', [
+    ['Default_Military_Armor', 'PSZ-7 Military Body Armor'],
+    ['Heavy2_Military_Armor', 'Berill-5M Armored Suit'],
+  ]],
+  ['Monolith', [
+    ['Battle_Monolith_Armor', 'Zircon Suit'],
+    ['SEVA_Monolith_Armor', 'Wanderer Suit', 'Deluxe'],
+    ['HeavyAnomaly_Monolith_Armor', 'Corundum Suit'],
+    ['Exoskeleton_Monolith_Armor', 'Diamond Exoskeleton'],
+    ['HeavyExoskeleton_Monolith_Armor', 'Ruby Exosuit'],
+  ]],
+  ['Scientists', [
+    ['Anomaly_Scientific_Armor', 'SSP-99 Ecologist'],
+    ['Anomaly_Scientific_Armor_PSY_preinstalled', 'SSP-99 Ecologist (PSY protection installed)'],
+    ['SciSEVA_Scientific_Armor', 'EMS SciSEVA'],
+    ['HeavyAnomaly_Scientific_Armor', 'SSP-100 Discovery'],
+    ['HeavyAnomaly_SIRCA_Armor', 'SSP-100M SIRCAA', 'Deluxe'],
+  ]],
+  ['Spark', [
+    ['Battle_Spark_Armor', 'PSZ-5I Hawk'],
+    ['SEVA_Spark_Armor', 'SEVA-I Suit'],
+    ['HeavyAnomaly_Spark_Armor', 'SSP-100I Survey'],
+    ['HeavyBattle_Spark_Armor', 'PSZ-9I Falcon'],
+  ]],
+  ['Ward', [
+    ['Battle_Varta_Armor', 'PSZ-20W Convoy'],
+    ['BattleExoskeleton_Varta_Armor', 'Operator Exoskeleton'],
+    ['HeavyExoskeleton_Varta_Armor', 'PSZ-21W Shturm', 'Ultimate'],
+  ]],
+  ['Helmets & gas masks', [
+    ['Light_Bandit_Helmet', 'PG-4 FaceHugger Gas Mask'],
+    ['Light_Neutral_Helmet', 'Optician Gas Mask'],
+    ['Light_Duty_Helmet', 'Aurora Gas Mask'],
+    ['Light_Mercenaries_Helmet', 'PA-7 Gas Mask'],
+    ['Light_Military_Helmet', 'PA-10 Gas Mask'],
+    ['Heavy_Varta_Helmet', 'AeroProtection Gas Mask'],
+    ['Battle_Military_Helmet', 'Ballistic Helmet'],
+    ['Heavy_Military_Helmet', 'Tactical Helmet'],
+    ['Heavy_Duty_Helmet', 'Sphere M20 Helmet'],
+    ['Heavy_Svoboda_Helmet', 'Mask-1 Helmet'],
+  ]],
+];
+
+// [blueprint prefix (= armor ID), display name, upgrade names]
+const ARMOR_BLUEPRINTS = [
+  ['Exoskeleton_Dolg_Armor', 'Cuirass Exoskeleton', ['All-Titanium Components','Elimination System','Protective Coating','Lead Container']],
+  ['Heavy_Dolg_Armor', 'PSZ-9D Duty Armor', ['Camel Hydration System','Aramid Lining']],
+  ['HeavyExoskeleton_Dolg_Armor', 'Shield of Duty Exosuit', ['Sprayed Protective Layer','Expanded Backpack','Protective Coating','Lead Container']],
+  ['SEVA_Dolg_Armor', 'SEVA-D Suit', ['Camel Hydration System','Aramid Lining']],
+  ['Exoskeleton_Svoboda_Armor', 'Liberty Exoskeleton', ['All-Titanium Components','Elimination System','Protective Coating','Protective Coating']],
+  ['Heavy_Svoboda_Armor', 'PSZ-12V Bulat', ['Lead Container','Camel Hydration System']],
+  ['Heavy_Svoboda_Helmet', 'Mask-1 Helmet', ['Aramid Lining']],
+  ['HeavyExoskeleton_Svoboda_Armor', 'Bulwark Exosuit', ['Sewn-on Pockets','Airtight Polyethylene','Active Filters','Lead Container']],
+  ['SEVA_Svoboda_Armor', 'SEVA-V Suit', ['Protective Coating','Aramid Lining']],
+  ['Exoskeleton_Mercenaries_Armor', 'Brummbar Exoskeleton', ['All-Titanium Components','Elimination System','Hydraulic Amplifiers','Protective Coating']],
+  ['Battle_Military_Helmet', 'Ballistic Helmet', ['Aramid Lining']],
+  ['Heavy_Military_Helmet', 'Tactical Helmet', ['Plexiglas Overlays']],
+  ['Heavy2_Military_Armor', 'Berill-5M Armored Suit', ['Camel Hydration System','Lead Container']],
+  ['Exoskeleton_Neutral_Armor', 'Exoskeleton', ['Elimination System','Protective Coating','Lead Container','Lead Container']],
+  ['Heavy_Duty_Helmet', 'Sphere M20 Helmet', ['Aramid Lining']],
+  ['SEVA_Neutral_Armor', 'SEVA Suit', ['Chainmail Inserts','Protective Coating']],
+  ['HeavyAnomaly_Scientific_Armor', 'SSP-100 Discovery', ['Lead Container','Aramid Lining']],
+  ['SciSEVA_Scientific_Armor', 'EMS SciSEVA', ['Sewn-on Pockets','Airtight Polyethylene']],
+  ['HeavyBattle_Spark_Armor', 'PSZ-9I Falcon', ['Plexiglas Suit','Lead Container']],
+  ['SEVA_Spark_Armor', 'SEVA-I Suit', ['Sewn-on Pockets','Lead Container']],
+  ['BattleExoskeleton_Varta_Armor', 'Operator Exoskeleton', ['All-Titanium Components','Arm Servos','Lead Container','Lead Container']],
+];
+
+const CONSUMABLES = [
+  ['Medical', [
+    ['Bandage', 'Bandage'],
+    ['Medkit', 'Medkit'],
+    ['ArmyMedkit', 'Army Medkit', 'The blue one'],
+    ['EcoMedkit', 'Ecologist Medkit'],
+    ['AntiRad', 'Anti-Radiation Drugs'],
+    ['PSYBlocker', 'PSY Blocker'],
+    ['Cinnamon', 'Cinnamon', 'Vinca — stops bleeding'],
+  ]],
+  ['Boosters', [
+    ['Energetic', 'Non-Stop Energy Drink'],
+    ['Energetic_Limited', 'Non-Stop Limited Edition Energy Drink'],
+    ['Hercules', 'Hercules', 'Increases carry weight'],
+  ]],
+  ['Food & drink', [
+    ['Bread', 'Bread'],
+    ['Sausage', 'Sausage'],
+    ['CannedFood', 'Canned Food'],
+    ['Milk', 'Condensed Milk'],
+    ['Water', 'Water'],
+    ['Beer', 'Beer'],
+    ['Vodka', 'Vodka'],
+  ]],
+];
+
+const GRENADES = [
+  ['GrenadeF1', 'F-1 Grenade'],
+  ['GrenadeRGD5', 'RGD-5 Grenade'],
+];
+
+const ARTIFACTS = [
+  ['GArtifactSplitStone','Broken Rock'],['EArtifactBattery','Battery'],['CArtifactBubble','Bubble'],
+  ['FArtifactGlass','Cavity'],['EArtifactChocolate','Chocolate Bar'],['CArtifactPlasticine','Ciliate'],
+  ['GArtifactCompass','Compass'],['EArtifactCrystalGlass','Crest'],['GArtifactGraphiteBlock','Crown'],
+  ['CArtifactCottonWool','Crust'],['FArtifactCrystal','Crystal'],['CArtifactCrystalThorn','Crystal Thorn'],
+  ['FArtifactDeadSponge','Dead Sponge'],['CArtifactDevilsMushroom',"Devil's Mushroom"],['FArtifactDrops','Droplets'],
+  ['FArtifactEye','Eye'],['FArtifactFireBall','Fireball'],['FArtifactBakedBolts','Flaw'],
+  ['EArtifactFlash','Flash'],['GArtifactBud','Flower Bud'],['GArtifactHedgehog','Flytrap'],
+  ['EArtifactAtom','Glare'],['GArtifactGoldFish','Goldfish'],['GArtifactGravy','Gravi'],
+  ['EArtifactCloud','Harp'],['CArtifactBung','Horn'],['FArtifactRingOmnipotence','Hypercube'],
+  ['GArtifactLandSlug','Jellyfish'],['CArtifactBun','Kolobok'],['EArtifactThunderHedgehog','Lantern'],
+  ['CArtifactLiquidStone','Liquid Stone'],['FArtifactResin','Lyre'],['GArtifactRubiksCube','Magic Cube'],
+  ['FArtifactHellishHedgehog','Magma'],['FArtifactMomsBeads',"Mama's Beads"],['CArtifactChunkMeat','Meat Chunk'],
+  ['FArtifactFireworks','Meat Lighter'],['CArtifactMica','Mica'],['CArtifactKryptonite','Mold'],
+  ['EArtifactMoonlight','Moonlight'],['GArtifactNightStar','Night Star'],['GArtifactPlane','Pebble'],
+  ['CArtifactPellicle','Pellicle'],['FArtifactCandle','Petal'],['FArtifactPlasma','Plasma'],
+  ['EArtifactWorm','Rat King'],['GArtifactTrunk','Rosin'],['EArtifactJellyFish','Sapphire'],
+  ['EArtifactDummy','Shell'],['EArtifactTow','Shop Class'],['CArtifactBouncyBall','Skipjack'],
+  ['CArtifactSlime','Slime'],['CArtifactSlug','Slug'],['EArtifactSnowflake','Snowflake'],
+  ['EArtifactSoul','Soul'],['EArtifactSparkler','Sparkler'],['FArtifactBurntHunk','Spinner'],
+  ['GArtifactSpring','Spring'],['EArtifactRazor','Starfish'],['FArtifactSteak','Steak'],
+  ['GArtifactBloodStone','Stone Blood'],['GArtifactStoneDrop','Stone Heart'],['CArtifactThorn','Thorn'],
+  ['EArtifactDope','Thunderberry'],['FArtifactCore','Torch'],['CArtifactRosin',"Tourist's Breakfast"],
+  ['CArtifactEchinus','Urchin'],['AArtifactWeirdBall','Weird Ball'],['AArtifactWeirdBolt','Weird Bolt'],
+  ['AArtifactWeirdFlower','Weird Flower'],['AArtifactWeirdKettle','Weird Kettle'],['AArtifactWeirdNut','Weird Nut'],
+  ['AArtifactWeirdWater','Weird Water'],['GArtifactSponge','Whirlwind'],['GArtifactWrenched','Wrenched'],
+];
+
+const GEAR = [
+  ['Echo', 'Echo Detector'],
+  ['Gilka', 'Hilka Detector'],
+  ['Bear', 'Bear Detector'],
+  ['Veles', 'Veles Detector'],
+  ['NVG_Gen3_WP', 'Night Vision Goggles (Gen 3, white phosphor)', 'White/bluish image, like real-world white-phosphor NVGs'],
+];
+
+const KEYS = [
+  'BurnedForest_Mist_Key_DoorOld','BurntForest_X15_Key_Chest','BurntForest_Cherevach_Key_Padlock','BurntForest_FairyTaleCamp_Key_DoorNew',
+  'CementPlant_ConcreteForest_NewDoorKey','CementPlant_IslandNearKopachi_Key_DoorNew','Cordon_Brainwasher_Key_Padlock',
+  'ChemicalPlant_RailwayCloset_Key_DoorOld','Garbage_DetentionCenter_Key_Padlock','Garbage_Hlynka_Key_Chest','Garbage_X18DressRoom_Key_Chest',
+  'Jupiter_HlebZavod_Key_DoorNew','Malachite_X17_Key_DoorNew','Pripyat_Polesie_Key_DoorNew','Pripyat_Restoran_1_Key_DoorNew',
+  'Pripyat_Restoran_2_Key_Chest','PripyatCafe_Key_Chest','Pripyat_Vysokopoverhivka_Teleport_Key_DoorNew','RedForest_Leshyna_Key_DoorNew',
+  'RostokKeyForDoor01','WildIsland_Trestle_Key_Padlock','Yantar_Agro_1_Key_DoorNew','Yantar_Agro_2_Key_Chest','YantarArgarFactoryKeyForDoor01',
+  'PromzonaArmyStorageKey',
+];
+
+const TELEPORTS = [
+  ['Zalissya', '404030 546800 650'],
+  ['Slag Heap', '421200 411620 2150'],
+  ['Wild Island', '488370 517500 380'],
+  ['Cement Factory', '492050 372900 2200'],
+  ['Cat Village', '447000 653350 -2700'],
+  ['Icarus', '608150 599650 3180'],
+  ['Sultansk', '662880 619000 580'],
+  ['Rostok', '317400 415600 350'],
+  ['Chemical Plant', '307090 515580 750'],
+  ['Malachite', '107550 473500 700'],
+];
+
+const PRESETS = {
+  ammo: [30, 60, 120, 300, 600],
+  consumable: [1, 3, 5, 10],
+  grenade: [1, 5, 10],
+};
+
+/* ============================================================
+   INDEXES
+   ============================================================ */
+
+const WEAPONS = {};
+for (const [cat, , list] of WEAPON_GROUPS) {
+  for (const [id, name, cal, extra = {}] of list) WEAPONS[id] = { id, name, cal, cat, ...extra };
+}
+for (const [id, name, base, cal, type, extra = {}] of UNIQUES) {
+  WEAPONS[id] = { id, name, base, cal: cal ?? (base ? WEAPONS[base].cal : null), cat: 'unique', type, ...extra };
+}
+const ATTACH = ATTACHMENTS.map(([id, name, kind, fits, extra = {}]) => ({ id, name, kind, fits, ...extra }));
+const AMMO_BY_ID = {};
+for (const [key, c] of Object.entries(CALIBERS)) for (const [id, name, type] of c.ammo) AMMO_BY_ID[id] = { id, name, type, cal: key };
+
+// Every copyable item, for the Starred list: id -> { name, sub, kind }
+const ITEMS = {};
+const addItem = (id, name, kind, sub) => { if (!ITEMS[id]) ITEMS[id] = { id, name, kind, sub }; };
+
+function attachmentsFor(w) {
+  return ATTACH.filter(a => a.fits.includes(w.id) || (w.base && a.fits.includes(w.base)));
+}
+function blueprintsFor(w) {
+  const id = w.base || w.id;
+  const bp = WEAPON_BLUEPRINTS.find(b => b[0] === id);
+  return bp ? bp[2].map((n, i) => ({ id: `Blueprint_${bp[1]}_Upgrade_${i + 1}`, name: n })) : [];
+}
+function usersOf(cal) {
+  return Object.values(WEAPONS).filter(w => w.cat !== 'unique' &&
+    (w.cal === cal || w.alt === cal || attachmentsFor(w).some(a => a.ammo === cal)));
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stars = new Set(JSON.parse(localStorage.getItem('s2-stars') || '[]'));
+
+function qtyButtons(id, presets) {
+  const chips = presets.map(n => `<button class="chip" data-item="${esc(id)}" data-count="${n}" title="Copy command for ${n}">×${n}</button>`).join('');
+  return chips + `<span class="custom"><input type="number" min="1" value="${presets[presets.length - 1] * 2 || 1}" aria-label="Custom amount"><button class="btn" data-item="${esc(id)}" data-custom>Copy</button></span>`;
+}
+
+function row({ id, name, sub = '', badges = '', kind, extraActs = '', also = '' }) {
+  const presets = PRESETS[kind];
+  const acts = presets ? qtyButtons(id, presets) : `<button class="btn primary" data-item="${esc(id)}" data-count="1">Copy</button>`;
+  const search = `${name} ${id} ${sub} ${also}`.toLowerCase();
+  return `<div class="row" data-s="${esc(search)}">
+    <button class="star${stars.has(id) ? ' on' : ''}" data-star="${esc(id)}" title="Star" aria-label="Star ${esc(name)}">★</button>
+    <div class="name">${esc(name)}${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div>
+    <button class="id" data-raw="${esc(id)}" title="Copy ID only">${esc(id)}</button>
+    ${badges ? `<div class="badges">${badges}</div>` : ''}
+    <div class="acts">${extraActs}${acts}</div>
+  </div>`;
+}
+
+const calBadge = w => w.cal ? `<span class="badge cal">${esc(CALIBERS[w.cal].name)}</span>` : `<span class="badge">caliber ?</span>`;
+const weaponLink = id => `<button class="linkchip" data-weapon="${esc(id)}">${esc(WEAPONS[id]?.name ?? id)}</button>`;
+
+function weaponRow(w) {
+  let badges = calBadge(w);
+  if (w.type) badges += `<span class="badge">${esc(w.type)}</span>`;
+  if (w.v2) badges += '<span class="badge">Update 2.0</span>';
+  if (w.ed) badges += `<span class="badge">${esc(w.ed)} edition</span>`;
+  if (w.unverified) badges += `<span class="badge warn">unverified ${esc(w.unverified)}</span>`;
+  let sub = w.sub || '';
+  if (w.base) sub = `Variant of ${WEAPONS[w.base].name}` + (sub ? ` · ${sub}` : '');
+  addItem(w.id, w.name, 'weapon', sub);
+  return row({ id: w.id, name: w.name, sub, badges, kind: 'weapon', also: w.v2 ? 'update 2.0 new' : '',
+    extraActs: `<button class="btn" data-weapon="${esc(w.id)}">Ammo &amp; attachments</button>` });
+}
+
+function ammoRow(a) {
+  addItem(a.id, a.name, 'ammo', a.type);
+  return row({ id: a.id, name: a.name, sub: a.type, kind: 'ammo' });
+}
+
+function attachRow(a) {
+  addItem(a.id, a.name, 'attachment', a.sub);
+  const fits = `<span class="badges">${a.fits.map(weaponLink).join('')}</span>`;
+  return row({ id: a.id, name: a.name, sub: a.sub, badges: fits, kind: 'attachment',
+    also: a.fits.map(f => WEAPONS[f].name).join(' ') });
+}
+
+function simpleRow(id, name, kind, sub, badges = '') {
+  addItem(id, name, kind, sub);
+  return row({ id, name, sub, kind, badges });
+}
+
+const group = (title, rows, extra = '') => `<div class="group"><h3>${esc(title)}</h3>${extra}<div class="list">${rows.join('')}</div></div>`;
+const section = (id, title, body, note = '') => `<section id="${id}" data-title="${esc(title)}"><h2>${esc(title)}${note ? ` <small>${esc(note)}</small>` : ''}</h2>${body}</section>`;
+
+function cmdRow({ name, sub = '', body }) {
+  return `<div class="row cmd-row" data-s="${esc((name + ' ' + sub + ' ' + body.replace(/<[^>]+>/g, ' ')).toLowerCase())}">
+    <div class="name">${esc(name)}${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+    <div class="acts">${body}</div></div>`;
+}
+const cmdChip = (label, cmd, cls = 'chip') => `<button class="${cls}" data-cmd="${esc(cmd)}" title="${esc(cmd)}">${esc(label)}</button>`;
+
+function renderCommands() {
+  const general = [
+    cmdRow({ name: 'God mode', sub: '<span class="cmd-text">XSetGodMode true|false</span>',
+      body: cmdChip('On', 'XSetGodMode true') + cmdChip('Off', 'XSetGodMode false') }),
+    cmdRow({ name: 'Add money', sub: '<span class="cmd-text">XAddMoneyToPlayer &lt;amount&gt;</span>',
+      body: [10000, 50000, 100000, 1000000].map(n => cmdChip(n.toLocaleString('en-US'), `XAddMoneyToPlayer ${n}`)).join('') +
+        `<span class="custom"><input type="number" min="1" value="250000" data-arg="amount" aria-label="Amount"><button class="btn" data-tpl="XAddMoneyToPlayer {amount}">Copy</button></span>` }),
+    cmdRow({ name: 'Set time of day', sub: '<span class="cmd-text">XSetWeatherTime &lt;hour&gt; &lt;minute&gt; &lt;second&gt;</span>',
+      body: cmdChip('06:00', 'XSetWeatherTime 6 0 0') + cmdChip('12:00', 'XSetWeatherTime 12 0 0') + cmdChip('19:00', 'XSetWeatherTime 19 0 0') + cmdChip('00:00', 'XSetWeatherTime 0 0 0') +
+        `<span class="args"><input type="number" min="0" max="23" value="9" data-arg="h" aria-label="Hour">:<input type="number" min="0" max="59" value="30" data-arg="m" aria-label="Minute">:<input type="number" min="0" max="59" value="0" data-arg="s" aria-label="Second"></span><button class="btn" data-tpl="XSetWeatherTime {h} {m} {s}">Copy</button>` }),
+    cmdRow({ name: 'Force weather', sub: '<span class="cmd-text">XForceWeather &lt;type&gt;</span> — some guides use <span class="cmd-text">XSwitchToWeather</span>',
+      body: cmdChip('Clearly', 'XForceWeather Clearly') + cmdChip('Stormy', 'XForceWeather Stormy') +
+        `<span class="args"><input type="text" value="Clearly" data-arg="w" aria-label="Weather type"></span><button class="btn" data-tpl="XForceWeather {w}">Copy</button>` }),
+    cmdRow({ name: 'Spawn any item', sub: '<span class="cmd-text">XCreateItemInInventoryByID &lt;ID&gt; 0 &lt;count&gt; &lt;condition&gt;</span>',
+      body: `<span class="args"><input type="text" placeholder="ItemID" data-arg="id" aria-label="Item ID" style="width:11rem">×<input type="number" min="1" value="1" data-arg="n" aria-label="Count"></span><button class="btn" data-tpl="XCreateItemInInventoryByID {id} 0 {n} {cond}">Copy</button>` }),
+    cmdRow({ name: 'Noclip / ghost', sub: 'Fly through walls; Walk returns to normal movement',
+      body: cmdChip('Ghost', 'UETools_Ghost') + cmdChip('Walk', 'UETools_Walk') }),
+    cmdRow({ name: 'List all console commands', body: cmdChip('UETools_Help', 'UETools_Help') }),
+  ];
+  const tp = TELEPORTS.map(([name, xyz]) => cmdRow({ name, sub: `<span class="cmd-text">XTeleportTo ${esc(xyz)}</span>`, body: cmdChip('Copy', `XTeleportTo ${xyz}`, 'btn primary') }));
+  return section('commands', 'Commands', group('General', general) + group('Teleport', tp));
+}
+
+function render() {
+  let html = `<section id="starred" data-title="Starred"><h2>Starred <small>your pinned items</small></h2><div id="starred-body"></div></section>`;
+  html += renderCommands();
+
+  // Weapons
+  let w = '';
+  for (const [cat, title, list] of WEAPON_GROUPS) w += group(title, list.map(([id]) => weaponRow(WEAPONS[id])));
+  w += group('Unique & named weapons', Object.values(WEAPONS).filter(x => x.cat === 'unique').map(weaponRow));
+  html += section('weapons', 'Weapons', w, 'click “Ammo & attachments” to see what fits');
+
+  // Ammo
+  let a = '';
+  for (const [key, c] of Object.entries(CALIBERS)) {
+    const users = usersOf(key);
+    const usersHtml = users.length ? `<div class="users">Used by: ${users.map(u => weaponLink(u.id)).join(' ')}</div>` : '';
+    a += group(c.name, c.ammo.map(([id]) => ammoRow(AMMO_BY_ID[id])), usersHtml);
+  }
+  html += section('ammo', 'Ammo', a);
+
+  // Attachments
+  let at = '';
+  for (const [kind, title] of Object.entries(ATTACH_KINDS)) at += group(title, ATTACH.filter(x => x.kind === kind).map(attachRow));
+  html += section('attachments', 'Attachments', at, 'click a weapon name to see everything that fits it');
+
+  // Armor
+  html += section('armor', 'Armor & helmets', ARMOR.map(([faction, list]) =>
+    group(faction, list.map(([id, name, ed]) => simpleRow(id, name, 'armor', '', ed ? `<span class="badge">${esc(ed)} edition</span>` : '')))).join(''));
+
+  // Blueprints
+  const abp = ARMOR_BLUEPRINTS.flatMap(([prefix, armor, mods]) =>
+    mods.map((m, i) => simpleRow(`Blueprint_${prefix}_Upgrade_${i + 1}`, `${armor}: ${m}`, 'blueprint')));
+  const wbp = WEAPON_BLUEPRINTS.flatMap(([wid, prefix, mods]) =>
+    mods.map((m, i) => simpleRow(`Blueprint_${prefix}_Upgrade_${i + 1}`, `${WEAPONS[wid].name}: ${m}`, 'blueprint')));
+  html += section('blueprints', 'Upgrade blueprints', group('Weapons', wbp) + group('Armor & helmets', abp));
+
+  // Consumables, grenades, artifacts, gear, keys
+  html += section('consumables', 'Consumables', CONSUMABLES.map(([title, list]) =>
+    group(title, list.map(([id, name, sub]) => simpleRow(id, name, 'consumable', sub)))).join(''));
+  html += section('grenades', 'Grenades', group('Hand grenades', GRENADES.map(([id, name]) => simpleRow(id, name, 'grenade'))) +
+    group('Launcher ammo', ['AVOG', 'APG7V'].map(id => ammoRow(AMMO_BY_ID[id]))));
+  html += section('artifacts', 'Artifacts', group('All artifacts (A–Z)', ARTIFACTS.map(([id, name]) => simpleRow(id, name, 'artifact'))));
+  html += section('gear', 'Detectors & gear', group('Gear', GEAR.map(([id, name, sub, unv]) =>
+    simpleRow(id, name, 'gear', sub, unv ? '<span class="badge warn">unverified</span>' : ''))));
+  html += section('keys', 'Keys', group('Doors, chests & padlocks', KEYS.map(id => simpleRow(id, id.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2'), 'key'))));
+
+  document.getElementById('content').innerHTML = html;
+  document.getElementById('nav').innerHTML = [...document.querySelectorAll('section')]
+    .map(s => `<a href="#${s.id}">${esc(s.dataset.title)}</a>`).join('');
+  renderStarred();
+}
+
+function rowFor(id) {
+  const it = ITEMS[id];
+  if (!it) return '';
+  if (it.kind === 'weapon') return weaponRow(WEAPONS[id]);
+  if (it.kind === 'attachment') return attachRow(ATTACH.find(a => a.id === id));
+  return row({ id, name: it.name, sub: it.sub, kind: it.kind });
+}
+
+function renderStarred() {
+  const body = document.getElementById('starred-body');
+  const ids = [...stars].filter(id => ITEMS[id]);
+  body.innerHTML = ids.length
+    ? `<div class="group"><div class="list">${ids.map(rowFor).join('')}</div></div>`
+    : `<div class="list"><div class="empty">Click ★ next to any item to pin it here.</div></div>`;
+  applySearch();
+}
+
+/* ============================================================
+   WEAPON DIALOG
+   ============================================================ */
+
+const dlg = document.getElementById('dlg');
+
+function openWeapon(id) {
+  const w = WEAPONS[id];
+  if (!w) return;
+  const atts = attachmentsFor(w);
+  let body = '';
+
+  if (w.base) body += `<p class="note">Variant of ${weaponLink(w.base)}. Attachments listed are those of the base weapon; unique variants may not accept all of them.</p>`;
+  if (w.altNote) body += `<p class="note">${esc(w.altNote)}</p>`;
+  if (w.unverified) body += `<p class="note">The ${esc(w.unverified)} for this weapon is unverified.</p>`;
+
+  if (w.cal && CALIBERS[w.cal]) {
+    body += group(`Ammo: ${CALIBERS[w.cal].name}`, CALIBERS[w.cal].ammo.map(([aid]) => ammoRow(AMMO_BY_ID[aid])));
+  } else {
+    body += `<p class="note">No known ammo ID for this weapon.</p>`;
+  }
+  if (w.alt && w.alt !== w.cal) {
+    body += group(`Also uses: ${CALIBERS[w.alt].name}`, CALIBERS[w.alt].ammo.map(([aid]) => ammoRow(AMMO_BY_ID[aid])));
+  }
+  for (const a of atts.filter(a => a.ammo && a.ammo !== w.cal && a.ammo !== w.alt)) {
+    body += group(`${a.name} ammo: ${CALIBERS[a.ammo].name}`, CALIBERS[a.ammo].ammo.map(([aid]) => ammoRow(AMMO_BY_ID[aid])));
+  }
+
+  for (const [kind, title] of Object.entries(ATTACH_KINDS)) {
+    const list = atts.filter(a => a.kind === kind);
+    if (list.length) body += group(title, list.map(a => {
+      addItem(a.id, a.name, 'attachment', a.sub);
+      return row({ id: a.id, name: a.name, sub: a.sub, kind: 'attachment' });
+    }));
+  }
+  if (!atts.length) body += `<p class="note">No known attachments for this weapon.</p>`;
+
+  const bps = blueprintsFor(w);
+  if (bps.length) body += group('Upgrade blueprints', bps.map(b => row({ id: b.id, name: b.name, kind: 'blueprint' })));
+
+  document.getElementById('dlg-body').innerHTML = `
+    <div class="dlg-head">
+      <h2>${esc(w.name)}</h2>
+      <div class="badges">${calBadge(w)}</div>
+      <button class="id mono" data-raw="${esc(w.id)}" title="Copy ID only" style="color:var(--good);background:none;border:0;cursor:copy">${esc(w.id)}</button>
+      <button class="btn primary" data-item="${esc(w.id)}" data-count="1">Copy weapon</button>
+      <button class="btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="dlg-body">${body}</div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ============================================================
+   COPY / EVENTS
+   ============================================================ */
+
+const condSel = document.getElementById('cond');
+condSel.value = localStorage.getItem('s2-cond') || '1';
+condSel.addEventListener('change', () => localStorage.setItem('s2-cond', condSel.value));
+
+const itemCmd = (id, n) => `XCreateItemInInventoryByID ${id} 0 ${n} ${condSel.value}`;
+
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(text) {
+  (dlg.open ? dlg : document.body).appendChild(toastEl);
+  toastEl.innerHTML = `Copied <code>${esc(text)}</code>`;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    (dlg.open ? dlg : document.body).appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast(text);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.close !== undefined) return dlg.close();
+  if (d.weapon) return openWeapon(d.weapon);
+  if (d.raw) return copy(d.raw);
+  if (d.cmd) return copy(d.cmd);
+  if (d.star) {
+    stars.has(d.star) ? stars.delete(d.star) : stars.add(d.star);
+    localStorage.setItem('s2-stars', JSON.stringify([...stars]));
+    document.querySelectorAll(`[data-star="${CSS.escape(d.star)}"]`).forEach(s => s.classList.toggle('on', stars.has(d.star)));
+    return renderStarred();
+  }
+  if (d.tpl) {
+    const inputs = [...b.closest('.row').querySelectorAll('[data-arg]')];
+    if (inputs.some(i => !i.value.trim())) return toast('Fill in all fields first');
+    let cmd = d.tpl.replace('{cond}', condSel.value);
+    for (const inp of inputs) cmd = cmd.replace(`{${inp.dataset.arg}}`, inp.value.trim());
+    return copy(cmd);
+  }
+  if (d.item) {
+    let n = d.count;
+    if (d.custom !== undefined) n = Math.max(1, parseInt(b.previousElementSibling.value, 10) || 1);
+    return copy(itemCmd(d.item, n));
+  }
+});
+
+// Enter in a custom-amount input copies
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.custom input, .args input')) {
+    e.target.closest('.custom, .row').querySelector('button[data-custom], button[data-tpl]')?.click();
+  }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('q').focus();
+  }
+});
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+
+const q = document.getElementById('q');
+function applySearch() {
+  const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let any = false;
+  for (const sec of document.querySelectorAll('#content section')) {
+    let secVisible = 0;
+    for (const g of sec.querySelectorAll('.group')) {
+      let n = 0;
+      for (const r of g.querySelectorAll('.row')) {
+        const hit = terms.every(t => r.dataset.s.includes(t));
+        r.hidden = !hit;
+        if (hit) n++;
+      }
+      g.hidden = n === 0;
+      secVisible += n;
+    }
+    if (sec.id === 'starred') { sec.hidden = terms.length > 0 && secVisible === 0; continue; }
+    sec.hidden = secVisible === 0;
+    if (secVisible) any = true;
+  }
+  document.getElementById('noresults').style.display = any ? 'none' : 'block';
+}
+q.addEventListener('input', applySearch);
+
+render();
+</script>
+</body>
+</html>
